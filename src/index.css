@@ -436,7 +436,8 @@ button {
 .ask-ai-header {
   display: flex;
   align-items: center;
-  gap: 0.65rem;
+  justify-content: space-between;
+  gap: 0.75rem;
   margin-bottom: 0.55rem;
 }
 
@@ -446,14 +447,99 @@ button {
   letter-spacing: 0.04em;
 }
 
-.ask-ai-badge {
-  font-size: 0.68rem;
-  letter-spacing: 0.22em;
-  color: var(--gold);
-  border: 1px solid rgba(201, 168, 76, 0.4);
-  padding: 0.25rem 0.45rem;
-  border-radius: 999px;
-  line-height: 1;
+.ask-ai-live-btn,
+.ask-ai-quiet-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  flex-shrink: 0;
+  min-height: 2.5rem;
+  padding: 0.45rem 0.65rem;
+  border: 1px solid rgba(201, 168, 76, 0.42);
+  border-radius: 8px;
+  background: rgba(201, 168, 76, 0.09);
+  color: var(--gold-light);
+  font-size: 0.75rem;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.ask-ai-live-btn:is(:hover, .is-live),
+.ask-ai-quiet-btn:hover {
+  background: rgba(201, 168, 76, 0.17);
+  border-color: rgba(201, 168, 76, 0.68);
+}
+
+.ask-ai-live-btn.is-live {
+  color: var(--off-white);
+}
+
+.ask-ai-live-btn:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.ask-ai-live-btn svg,
+.ask-ai-quiet-btn svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.ask-ai-shell :is(.ask-ai-live-btn, .ask-ai-quiet-btn, .ask-ai-quick-btn, .ask-ai-mic-btn, .ask-ai-submit):focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.ask-ai-live {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 3.25rem;
+  margin-top: 0.55rem;
+  padding: 0.5rem 0.65rem;
+  border: 1px solid rgba(201, 168, 76, 0.25);
+  border-radius: 10px;
+  background: #18170f;
+  color: var(--off-white);
+  font-size: 0.78rem;
+}
+
+.ask-ai-live-state {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.ask-ai-live-wave {
+  flex: none;
+  width: 1.15rem;
+  height: 1.15rem;
+  color: var(--gold-light);
+}
+
+.ask-ai-live[data-phase='listening'] .ask-ai-live-wave {
+  color: #a6c991;
+}
+
+.ask-ai-live[data-phase='speaking'] .ask-ai-live-wave {
+  animation: micPulse 1.4s ease-in-out infinite;
+}
+
+.ask-ai-live-transcript {
+  margin-top: 0.25rem;
+  color: #c5bdac;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ask-ai-live[data-phase='speaking'] .ask-ai-live-wave,
+  .ask-ai-shell .ask-ai-mic-btn.is-listening {
+    animation: none;
+  }
 }
 
 .ask-ai-log {
@@ -583,7 +669,6 @@ button {
 .ask-ai-mic-btn svg {
   width: 18px;
   height: 18px;
-  fill: currentColor;
 }
 
 .ask-ai-mic-btn:hover:not(:disabled) {
