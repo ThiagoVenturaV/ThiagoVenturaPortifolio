@@ -1,6 +1,7 @@
 import { useEffect, useRef, useMemo } from 'react';
 import gsap from 'gsap';
 import AskAiBar from './AskAiBar';
+import ToriiAscii from './ToriiAscii';
 
 function Particles() {
   const particles = useMemo(() => {
@@ -34,14 +35,19 @@ function Particles() {
   );
 }
 
-export default function Hero() {
+export default function Hero({ loading }: { loading: boolean }) {
   const titleRef = useRef<HTMLHeadingElement>(null);
   const subtitleRef = useRef<HTMLParagraphElement>(null);
   const ctaRef = useRef<HTMLDivElement>(null);
   const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    const tl = gsap.timeline({ delay: 2.6 });
+    if (loading) return;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      gsap.set([subtitleRef.current, ctaRef.current], { opacity: 1, y: 0 });
+      return;
+    }
+    const tl = gsap.timeline();
 
     // Split title into chars manually
     if (titleRef.current) {
@@ -92,7 +98,7 @@ export default function Hero() {
     return () => {
       tl.kill();
     };
-  }, []);
+  }, [loading]);
 
   return (
     <section id="hero" className="hero" ref={sectionRef}>
@@ -122,6 +128,7 @@ export default function Hero() {
             animation: 'breathe 6s ease-in-out infinite',
           }}
         />
+        <ToriiAscii />
       </div>
 
       <Particles />

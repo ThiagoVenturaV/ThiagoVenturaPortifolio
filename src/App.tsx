@@ -1,4 +1,4 @@
-import { useState, useEffect, Suspense } from 'react';
+import { useState, useEffect, useCallback, Suspense } from 'react';
 import { Canvas } from '@react-three/fiber';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
@@ -12,8 +12,16 @@ import LoadingScreen from './components/LoadingScreen';
 import { useLenis } from './hooks/useLenis';
 import LibrasWidget from './libras-widget';
 
+function SceneReady({ onReady }: { onReady: () => void }) {
+  useEffect(onReady, [onReady]);
+  return null;
+}
+
 function App() {
   const [loading, setLoading] = useState(true);
+  const [sceneReady, setSceneReady] = useState(false);
+  const markSceneReady = useCallback(() => setSceneReady(true), []);
+  const dismissLoader = useCallback(() => setLoading(false), []);
   useLenis();
 
   useEffect(() => {
@@ -44,7 +52,7 @@ function App() {
 
   return (
     <>
-      {loading && <LoadingScreen onComplete={() => setLoading(false)} />}
+      {loading && <LoadingScreen ready={sceneReady} onComplete={dismissLoader} />}
 
       <CustomCursor />
       <Navbar />
@@ -54,6 +62,7 @@ function App() {
         className="three-canvas"
         frameloop="always"
         shadows
+        fallback={<SceneReady onReady={markSceneReady} />}
         camera={{ position: [0, 0, 5], fov: 45 }}
         gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
         style={{
@@ -68,12 +77,13 @@ function App() {
       >
         <Suspense fallback={null}>
           <KatanaModel />
+          <SceneReady onReady={markSceneReady} />
         </Suspense>
       </Canvas>
 
       {/* Main Content */}
       <main style={{ position: 'relative' }}>
-        <Hero />
+        <Hero loading={loading} />
         <About />
         <Skills />
         <Projects />
