@@ -113,9 +113,11 @@ export default function Skills() {
   const cardsRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (!cardsRef.current) return;
+    const section = sectionRef.current;
+    const cardsContainer = cardsRef.current;
+    if (!section || !cardsContainer) return;
 
-    const cards = cardsRef.current.querySelectorAll('.skill-hex');
+    const cards = cardsContainer.querySelectorAll('.skill-hex');
 
     // Reveal cards with stagger
     gsap.fromTo(
@@ -130,7 +132,7 @@ export default function Skills() {
         stagger: 0.06,
         ease: 'power3.out',
         scrollTrigger: {
-          trigger: sectionRef.current,
+          trigger: section,
           start: 'top 65%',
           toggleActions: 'play none none reverse',
         },
@@ -138,7 +140,7 @@ export default function Skills() {
     );
 
     // Animate the ring fill (conic gradient rotation)
-    const rings = cardsRef.current.querySelectorAll('.skill-ring-progress');
+    const rings = cardsContainer.querySelectorAll('.skill-ring-progress');
     rings.forEach((ring) => {
       gsap.fromTo(
         ring,
@@ -160,8 +162,8 @@ export default function Skills() {
     return () => {
       ScrollTrigger.getAll().forEach((st) => {
         if (
-          st.trigger === sectionRef.current ||
-          (st.trigger instanceof Element && cardsRef.current?.contains(st.trigger))
+          st.trigger === section ||
+          (st.trigger instanceof Element && cardsContainer.contains(st.trigger))
         ) {
           st.kill();
         }

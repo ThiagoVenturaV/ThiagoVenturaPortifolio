@@ -46,7 +46,8 @@ export default function About() {
   const imageWrapperRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (!contentRef.current) return;
+    const section = sectionRef.current;
+    if (!section || !contentRef.current) return;
 
     const elements = contentRef.current.querySelectorAll(
       '.section-subtitle, .section-title, .about-text, .tech-item'
@@ -63,7 +64,7 @@ export default function About() {
         ease: 'power3.out',
         force3D: true,
         scrollTrigger: {
-          trigger: sectionRef.current,
+          trigger: section,
           start: 'top 70%',
           end: 'top 20%',
           toggleActions: 'play none none reverse',
@@ -83,7 +84,7 @@ export default function About() {
           ease: 'none',
           force3D: true,
           scrollTrigger: {
-            trigger: sectionRef.current,
+            trigger: section,
             start: 'top 80%',
             end: 'bottom top',
             scrub: 1,
@@ -93,12 +94,12 @@ export default function About() {
     }
 
     // Parallax effect on the section background
-    gsap.to(sectionRef.current, {
+    gsap.to(section, {
       backgroundPosition: '50% 30%',
       ease: 'none',
       force3D: true,
       scrollTrigger: {
-        trigger: sectionRef.current,
+        trigger: section,
         start: 'top bottom',
         end: 'bottom top',
         scrub: true,
@@ -107,7 +108,7 @@ export default function About() {
 
     return () => {
       ScrollTrigger.getAll().forEach((st) => {
-        if (st.trigger === sectionRef.current) st.kill();
+        if (st.trigger === section) st.kill();
       });
     };
   }, []);

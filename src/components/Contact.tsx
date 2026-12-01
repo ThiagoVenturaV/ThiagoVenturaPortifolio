@@ -49,7 +49,8 @@ export default function Contact() {
   >('idle');
 
   useEffect(() => {
-    if (!wrapperRef.current) return;
+    const section = sectionRef.current;
+    if (!section || !wrapperRef.current) return;
 
     const elements = wrapperRef.current.querySelectorAll(
       '.section-subtitle, .section-title, .form-group, .btn-submit, .social-links',
@@ -65,7 +66,7 @@ export default function Contact() {
         stagger: 0.1,
         ease: 'power3.out',
         scrollTrigger: {
-          trigger: sectionRef.current,
+          trigger: section,
           start: 'top 65%',
           toggleActions: 'play none none reverse',
         },
@@ -74,7 +75,7 @@ export default function Contact() {
 
     return () => {
       ScrollTrigger.getAll().forEach((st) => {
-        if (st.trigger === sectionRef.current) st.kill();
+        if (st.trigger === section) st.kill();
       });
     };
   }, []);
